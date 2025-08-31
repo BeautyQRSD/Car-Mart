@@ -1,0 +1,8 @@
+<h2>Are you sure you want to delete {{ car.car_name }}?</h2>
+<p>Brand: {{ car.brand }} | Model: {{ car.model }}</p>
+<img src="{{ car.image.url }}" alt="{{ car.car_name }}" style="max-height:150px;"><br><br>
+
+<form method="POST" action="{% url 'delete_car' car.id %}">
+  {% csrf_token %}
+  <button type="submit" style="color:white; background:red;">Delete</button>
+</form>
